@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieHub - Online Food Ordering</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf5;
+    color: #333;
+}
+
+/* Navbar */
+header {
+    background: #ff5722;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+.cart-btn {
+    background: white;
+    color: #ff5722;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Hero */
+.hero {
+    min-height: 380px;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400")
+        center/cover;
+    display: flex;
+    align-items: center;
+    padding: 50px 8%;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 42px;
+    max-width: 600px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    background: #ff5722;
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+/* Menu */
+.menu-section {
+    padding: 55px 5%;
+    text-align: center;
+}
+
+.menu-section h2,
+.about h2 {
+    font-size: 30px;
+    color: #ff5722;
+}
+
+.subtitle {
+    margin: 12px 0 25px;
+}
+
+#search {
+    width: 60%;
+    max-width: 500px;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    outline: none;
+    margin-bottom: 25px;
+}
+
+/* Categories */
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.categories button {
+    padding: 10px 18px;
+    background: white;
+    border: 1px solid #ff5722;
+    color: #ff5722;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background: #ff5722;
+    color: white;
+}
+
+/* Food Cards */
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 15px;
+}
+
+.food-info h3 {
+    margin-bottom: 8px;
+}
+
+.food-info p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #ff5722;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.add-btn {
+    width: 100%;
+    background: #ff5722;
+    color: white;
+    border: none;
+    padding: 11px;
+    margin-top: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-btn:hover,
+.checkout-btn:hover {
+    background: #e64a19;
+}
+
+/* About */
+.about {
+    background: #fff0e8;
+    padding: 45px 10%;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: 20px auto 0;
+    line-height: 1.7;
+}
+
+/* Cart */
+.cart-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.cart-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.cart-content h2 {
+    margin-bottom: 20px;
+    color: #ff5722;
+}
+
+.close-btn {
+    float: right;
+    border: none;
+    background: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+.quantity button {
+    padding: 4px 9px;
+    cursor: pointer;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 13px;
+    background: #ff5722;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.cart-content h3 {
+    margin-top: 20px;
+}
+
+/* Footer */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsive */
+@media(max-width: 650px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    #search {
+        width: 100%;
+    }
+}
+
+    </style>
+
+    <!-- Navbar -->
+    <header>
+        <div class="logo">🍔 FoodieHub</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="cart-btn" onclick="openCart()">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div>
+            <h1>Delicious Food Delivered To Your Door</h1>
+            <p>Order your favourite food anytime, anywhere!</p>
+            <a href="#menu" class="hero-btn">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <h2>Explore Our Menu</h2>
+        <p class="subtitle">Choose your favourite food</p>
+
+        
+        <input
+            type="text"
+            id="search"
+            placeholder="Search your favourite food..."
+            oninput="searchFood()"
+        >
+
+        <!-- Categories -->
+        <div class="categories">
+            <button onclick="filterCategory('All')">All</button>
+            <button onclick="filterCategory('Pizza')">🍕 Pizza</button>
+            <button onclick="filterCategory('Burger')">🍔 Burger</button>
+            <button onclick="filterCategory('Biryani')">🍚 Biryani</button>
+            <button onclick="filterCategory('Snacks')">🍟 Snacks</button>
+            <button onclick="filterCategory('Desserts')">🍰 Desserts</button>
+            <button onclick="filterCategory('Drinks')">🥤 Drinks</button>
+            <button onclick="filterCategory('Indian Food')">🍛 Indian Food</button>
+        </div>
+
+        <!-- Food Cards -->
+        <div class="food-container" id="food-container"></div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2>About FoodieHub</h2>
+        <p>
+            FoodieHub is an online food ordering website where you can
+            explore delicious food, add items to your cart and place orders.
+            We make food ordering simple and convenient.
+        </p>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <button class="close-btn" onclick="closeCart()">✖</button>
+            <h2>Your Shopping Cart</h2>
+
+            <div id="cart-items"></div>
+
+            <h3>Total: ₹<span id="total">0</span></h3>
+
+            <button class="checkout-btn" onclick="checkout()">
+                Place Order
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 FoodieHub | Made with ❤️</p>
+    </footer>
+
+    <script >
+// Food Data
+const foods = [
+    {
+        id: 1,
+        name: "Cheese Pizza",
+        category: "Pizza",
+        price: 199,
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500",
+        description: "Delicious cheesy pizza"
+    },
+    {
+        id: 2,
+        name: "Farmhouse Pizza",
+        category: "Pizza",
+        price: 249,
+        image: "https://images.unsplash.com/photo-1579751626657-72bc17010498?w=500",
+        description: "Pizza with fresh vegetables"
+    },
+    {
+        id: 3,
+        name: "Margherita Pizza",
+        category: "Pizza",
+        price: 179,
+        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500",
+        description: "Classic Italian pizza"
+    },
+    {
+        id: 4,
+        name: "Paneer Tikka Pizza",
+        category: "Pizza",
+        price: 229,
+        image: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=500",
+        description: "Spicy paneer pizza"
+    },
+    {
+        id: 5,
+        name: "Veg Burger",
+        category: "Burger",
+        price: 99,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500",
+        description: "Fresh vegetable burger"
+    },
+    {
+        id: 6,
+        name: "Cheese Burger",
+        category: "Burger",
+        price: 129,
+        image: "https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=500",
+        description: "Burger with extra cheese"
+    },
+    {
+        id: 7,
+        name: "Crispy Burger",
+        category: "Burger",
+        price: 119,
+        image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500",
+        description: "Crispy and tasty burger"
+    },
+    {
+        id: 8,
+        name: "Double Patty Burger",
+        category: "Burger",
+        price: 169,
+        image: "https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=500",
+        description: "Double patty special burger"
+    },
+    {
+        id: 9,
+        name: "Veg Biryani",
+        category: "Biryani",
+        price: 149,
+        image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500",
+        description: "Aromatic vegetable biryani"
+    },
+    {
+        id: 10,
+        name: "Chicken Biryani",
+        category: "Biryani",
+        price: 199,
+        image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=500",
+        description: "Special chicken biryani"
+    },
+    {
+        id: 11,
+        name: "Paneer Butter Masala",
+        category: "Indian Food",
+        price: 179,
+        image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500",
+        description: "Creamy paneer curry"
+    },
+    {
+        id: 12,
+        name: "Dal Makhani",
+        category: "Indian Food",
+        price: 149,
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500",
+        description: "Rich Indian dal"
+    },
+    {
+        id: 13,
+        name: "French Fries",
+        category: "Snacks",
+        price: 79,
+        image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500",
+        description: "Crispy golden fries"
+    },
+    {
+        id: 14,
+        name: "Veg Sandwich",
+        category: "Snacks",
+        price: 89,
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500",
+        description: "Fresh vegetable sandwich"
+    },
+    {
+        id: 15,
+        name: "Samosa",
+        category: "Snacks",
+        price: 30,
+        image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500",
+        description: "Crispy Indian samosa"
+    },
+    {
+        id: 16,
+        name: "Spring Rolls",
+        category: "Snacks",
+        price: 99,
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=500",
+        description: "Crunchy vegetable rolls"
+    },
+    {
+        id: 17,
+        name: "Chocolate Cake",
+        category: "Desserts",
+        price: 119,
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500",
+        description: "Delicious chocolate cake"
+    },
+    {
+        id: 18,
+        name: "Vanilla Ice Cream",
+        category: "Desserts",
+        price: 59,
+        image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500",
+        description: "Smooth vanilla ice cream"
+    },
+    {
+        id: 19,
+        name: "Gulab Jamun",
+        category: "Desserts",
+        price: 49,
+        image: "https://images.unsplash.com/photo-1666190092159-3a7a6c1f0e3b?w=500",
+        description: "Sweet Indian dessert"
+    },
+    {
+        id: 20,
+        name: "Chocolate Brownie",
+        category: "Desserts",
+        price: 89,
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500",
+        description: "Soft chocolate brownie"
+    },
+    {
+        id: 21,
+        name: "Cold Coffee",
+        category: "Drinks",
+        price: 99,
+        image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500",
+        description: "Chilled cold coffee"
+    },
+    {
+        id: 22,
+        name: "Mango Shake",
+        category: "Drinks",
+        price: 89,
+        image: "https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=500",
+        description: "Fresh mango shake"
+    },
+    {
+        id: 23,
+        name: "Fresh Lemonade",
+        category: "Drinks",
+        price: 49,
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=500",
+        description: "Refreshing lemonade"
+    },
+    {
+        id: 24,
+        name: "Oreo Shake",
+        category: "Drinks",
+        price: 119,
+        image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500",
+        description: "Creamy Oreo shake"
+    }
+];
+
+let cart = [];
+
+// Display Food
+function displayFoods(foodList) {
+    const container = document.getElementById("food-container");
+    container.innerHTML = "";
+
+    if (foodList.length === 0) {
+        container.innerHTML = "<p>No food items found.</p>";
+        return;
+    }
+
+    foodList.forEach(food => {
+        container.innerHTML += `
+            <div class="food-card">
+                <img src="${food.image}" alt="${food.name}">
+                <div class="food-info">
+                    <h3>${food.name}</h3>
+                    <p>${food.description}</p>
+                    <span class="price">₹${food.price}</span>
+                    <button class="add-btn" onclick="addToCart(${food.id})">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+// Add Food to Cart
+function addToCart(id) {
+    const food = foods.find(item => item.id === id);
+    const existingItem = cart.find(item => item.id === id);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({...food, quantity: 1});
+    }
+
+    updateCart();
+}
+
+// Update Cart
+function updateCart() {
+    const cartItems = document.getElementById("cart-items");
+    const totalElement = document.getElementById("total");
+    const cartCount = document.getElementById("cart-count");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <div>
+                    <strong>${item.name}</strong>
+                    <p>₹${item.price} × ${item.quantity}</p>
+                </div>
+
+                <div class="quantity">
+                    <button onclick="changeQuantity(${item.id}, -1)">−</button>
+                    ${item.quantity}
+                    <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                </div>
+            </div>
+        `;
+    });
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    totalElement.textContent = total;
+    cartCount.textContent = count;
+}
+
+// Change Quantity
+function changeQuantity(id, change) {
+    const item = cart.find(food => food.id === id);
+
+    if (!item) return;
+
+    item.quantity += change;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(food => food.id !== id);
+    }
+
+    updateCart();
+}
+
+// Open Cart
+function openCart() {
+    document.getElementById("cart-modal").style.display = "flex";
+    updateCart();
+}
+
+// Close Cart
+function closeCart() {
+    document.getElementById("cart-modal").style.display = "none";
+}
+
+// Search Food
+function searchFood() {
+    const searchValue = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = foods.filter(food =>
+        food.name.toLowerCase().includes(searchValue)
+    );
+
+    displayFoods(filtered);
+}
+
+// Filter Category
+function filterCategory(category) {
+    document.getElementById("search").value = "";
+
+    if (category === "All") {
+        displayFoods(foods);
+    } else {
+        const filtered = foods.filter(food =>
+            food.category === category
+        );
+
+        displayFoods(filtered);
+    }
+}
+
+// Checkout
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const address = prompt("Enter your delivery address:");
+
+    if (!address || address.trim() === "") {
+        alert("Please enter a valid delivery address.");
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    alert(
+        "Order placed successfully!\n" +
+        "Delivery Address: " + address +
+        "\nTotal Amount: ₹" + total
+    );
+
+    cart = [];
+    updateCart();
+    closeCart();
+}
+
+
+displayFoods(foods);
+updateCart();
+</script>
+</body>
+</html>
